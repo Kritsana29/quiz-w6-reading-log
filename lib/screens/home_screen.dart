@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../config.dart';
 import '../models/book.dart';
 import 'add_screen.dart';
+import 'detail_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -22,6 +23,16 @@ class _HomeScreenState extends State<HomeScreen> {
     if (!mounted || addedBook == null) return;
 
     setState(() => _books.add(addedBook));
+  }
+
+  Future<void> _openDetailScreen(Book book) async {
+    final finished = await Navigator.push<bool>(
+      context,
+      MaterialPageRoute(builder: (_) => DetailScreen(book: book)),
+    );
+    if (!mounted || finished != true) return;
+
+    setState(() => book.finished = true);
   }
 
   @override
@@ -56,16 +67,29 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Widget _buildRow(Book book) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8),
-      child: Row(
-        children: [
-          CircleAvatar(child: Text('${book.pages}')),
-          const SizedBox(width: 12),
-          Expanded(child: Text(book.title)),
-          const SizedBox(width: 12),
-          const Icon(Icons.menu_book),
-        ],
+    return InkWell(
+      onTap: () => _openDetailScreen(book),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        child: Row(
+          children: [
+            CircleAvatar(child: Text('${book.pages}')),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Text(
+                book.title,
+                style: book.finished
+                    ? const TextStyle(decoration: TextDecoration.lineThrough)
+                    : null,
+              ),
+            ),
+            const SizedBox(width: 12),
+            Icon(
+              book.finished ? Icons.check_circle : Icons.menu_book,
+              semanticLabel: book.finished ? 'อ่านจบแล้ว' : 'ยังอ่านไม่จบ',
+            ),
+          ],
+        ),
       ),
     );
   }
