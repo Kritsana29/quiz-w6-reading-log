@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../config.dart';
 import '../models/book.dart';
+import 'add_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -13,12 +14,27 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   final List<Book> _books = [];
 
+  Future<void> _openAddScreen() async {
+    final addedBook = await Navigator.push<Book>(
+      context,
+      MaterialPageRoute(builder: (_) => const AddScreen()),
+    );
+    if (!mounted || addedBook == null) return;
+
+    setState(() => _books.add(addedBook));
+  }
+
   @override
   Widget build(BuildContext context) {
     final finishedCount = _books.where((book) => book.finished).length;
 
     return Scaffold(
       appBar: AppBar(title: const Text('บันทึกการอ่าน · $studentId')),
+      floatingActionButton: FloatingActionButton(
+        onPressed: _openAddScreen,
+        tooltip: 'เพิ่มหนังสือ',
+        child: const Icon(Icons.add),
+      ),
       body: Column(
         children: [
           Padding(
