@@ -1,7 +1,9 @@
 # Quiz Q1 + Q2 · ส่วนปฏิบัติ · คำตอบ
 
-ชื่อ-สกุล: Kritsana Pirom  
-รหัสนักศึกษา: 67109116  
+ชื่อ-สกุล: Kritsana Pirom
+
+รหัสนักศึกษา: 67109116
+
 ค่าจาก `lib/config.dart:7` และ `lib/config.dart:10` คือ `minTitle = 3` และ `maxPages = 400`
 
 ## A1 · Validation
